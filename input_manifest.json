@@ -1,0 +1,25 @@
+{
+  "source_record": "https://dcc.ligo.org/LIGO-P1900392/public",
+  "files": [
+    {
+      "name": "O2_triggers_pycbc.hdf5",
+      "bytes": 1407468,
+      "sha256": "bab11087328c08b146f56c87e98b510977a399ac342341b7354361104a8ff5c4"
+    },
+    {
+      "name": "O2_triggers_gstlal.hdf5",
+      "bytes": 703856,
+      "sha256": "b7ceaa12073f2ce888954816b679c3c4c7687b74e89bfb19f9c8137e85e77557"
+    },
+    {
+      "name": "GW170608_triggers_pycbc.hdf5",
+      "bytes": 22744,
+      "sha256": "fb5dcb0d0311d6ca217e156463d8ef1ac5f89086c460410f73caff840f8f01c3"
+    },
+    {
+      "name": "GW170608_triggers_gstlal.hdf5",
+      "bytes": 14960,
+      "sha256": "b3e2c612a16cddeab56e9536190f891790b329cfa61ea7e430bbe7ed0249cd7b"
+    }
+  ]
+}

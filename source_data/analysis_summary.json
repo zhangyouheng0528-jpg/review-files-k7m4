@@ -1,0 +1,48 @@
+{
+  "inventory_candidates": 33,
+  "external_table_rows": 20,
+  "official_O2_catalogue_rows": 19,
+  "shared_named_rows": 6,
+  "figure_groups": {
+    "I": 6,
+    "II": 6,
+    "III": 8
+  },
+  "time_association_windows_s": {
+    "external_linear_free": 0.05,
+    "rounded_UTC": 0.15
+  },
+  "external_group_counts": {
+    "I": {
+      "pycbc": 5,
+      "gstlal": 6
+    },
+    "II": {
+      "pycbc": 2,
+      "gstlal": 6
+    },
+    "III": {
+      "pycbc": 1,
+      "gstlal": 0
+    }
+  },
+  "all_external_associations_stable_20ms_to_1s": true,
+  "published_far_checks": 26,
+  "published_far_checks_passed": true,
+  "new_candidate_gstlal_far_min_max": [
+    562.6778847325234,
+    8646.70025406663
+  ],
+  "new_candidate_gstlal_all_above_catalogue_far_cut": true,
+  "maximum_external_association_offset_s": 0.019375085830688477,
+  "software": {
+    "python": "3.12.14",
+    "numpy": "2.5.3",
+    "h5py": "3.16.0"
+  },
+  "limits": [
+    "Time-window association, not an independent event detection.",
+    "Complete published-table inventory, not a sample for estimating detection efficiency.",
+    "Source-specific FAR and p_astro are not interchangeable or independent observations."
+  ]
+}

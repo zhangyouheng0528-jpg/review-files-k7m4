@@ -1,0 +1,7 @@
+candidate,pycbc_published_pastro,pycbc_status,gstlal_published_pastro,gstlal_status,external_published_pastro,external_status,official_source,external_source
+GW170104,1,reported,1,reported,>0.99,reported lower bound,"Abbott et al. 2019, Table IV","Venumadhav et al. 2020, Table I"
+GW170729,0.52,reported,0.98,reported,>0.99,reported lower bound,"Abbott et al. 2019, Table IV","Venumadhav et al. 2020, Table I"
+GW170809,1,reported,1,reported,>0.99,reported lower bound,"Abbott et al. 2019, Table IV","Venumadhav et al. 2020, Table I"
+GW170814,1,reported,1,reported,>0.99,reported lower bound,"Abbott et al. 2019, Table IV","Venumadhav et al. 2020, Table I"
+GW170818,,not reported,1,reported,,not estimated,"Abbott et al. 2019, Table IV","Venumadhav et al. 2020, Table I"
+GW170823,1,reported,1,reported,>0.99,reported lower bound,"Abbott et al. 2019, Table IV","Venumadhav et al. 2020, Table I"

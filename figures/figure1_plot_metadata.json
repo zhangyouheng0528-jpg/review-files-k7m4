@@ -1,0 +1,14 @@
+{
+  "n_rows": 20,
+  "dimensions_mm": [
+    180,
+    190
+  ],
+  "far_display_floor_per_year": 1e-05,
+  "far_display_floor_semantics": "left markers show values below plotted range",
+  "source_lower_bounds": "right markers in probability panel show >0.99",
+  "absent_labels": "P = no PyCBC entry in the time window; G = no GstLAL entry",
+  "no_error_bars": "Source point estimates or bounds; no independently estimated sampling intervals.",
+  "main_figure_exclusions": "13 other inventory rows lack an external table entry; retained in complete source table.",
+  "matplotlib": "3.11.2"
+}
