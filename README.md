@@ -25,7 +25,7 @@ Published numerical entries are transcribed in `analyse_o2.py`. Their sources ha
 | --- | --- |
 | [Abbott et al. (2019), GWTC-1](https://doi.org/10.1103/PhysRevX.9.031040), Table I | Eight O2 events, dates, times and PyCBC/GstLAL FARs; 15 nonmissing FAR entries are checked against the released files. |
 | GWTC-1, Table II | Eleven O2 marginal triggers, dates, times and the printed FAR of the reporting search; these supply the other 11 FAR checks. |
-| GWTC-1, Table IV, Astrophysical columns | Published PyCBC/GstLAL probabilities for Table 1's shared events. These probabilities are not the FARs checked above. |
+| GWTC-1, Table IV, Astrophysical columns | Published PyCBC and GstLAL probabilities for the six cataloged events also assessed by the external search. |
 | [Venumadhav et al. (2020)](https://doi.org/10.1103/PhysRevD.101.083030), Tables I–III | All 20 external reference times, probabilities and bounds; Table I supplies the six shared-event entries, Table II six additional candidates, and Table III eight subthreshold candidates. |
 | Four released HDF5 files | Search-specific FARs, detector times and other output fields used in the declared time-window associations. |
 
@@ -44,7 +44,7 @@ The 26 FAR comparisons comprise 15 printed point values and 11 upper bounds. Eac
 | `association_window_check.csv` | 200 |
 | `raw_file_inventory.csv` | 4 |
 
-The analysis checks unique associations in the declared windows, all 26 FAR comparisons, and the stability of entry-presence counts for the external candidates across five windows. It retains missing entries and withheld estimates as different states. The original source products remain read-only.
+The analysis checks unique associations in the declared windows, all 26 FAR comparisons, and the stability of entry-presence counts for the external candidates across five windows. The tables distinguish an entry absent from a search output, a probability not reported in the catalog and a probability the external search could not reliably estimate. The original source products remain read-only.
 
 To use an alternative location for the same checked inputs or reference tables:
 
@@ -52,7 +52,7 @@ To use an alternative location for the same checked inputs or reference tables:
 python reproduce.py --raw-dir path/to/inputs --reference-dir path/to/reference_tables --output another_results
 ```
 
-An unavailable reference directory is reported as such; it is not counted as a passed reference comparison. Input checksums and the internal analysis checks still run. The manuscript's Appendix gives the interpretation and limits of the associations.
+An unavailable reference directory is reported as such; it is not counted as a passed reference comparison. Input checksums and the internal analysis checks still run. The [source-data guide](source_data/README.md) explains the time windows and the statistics and gives the [published probabilities for the six shared events](source_data/previously_catalogued_probability_comparison.csv).
 
 ## Data provenance
 
