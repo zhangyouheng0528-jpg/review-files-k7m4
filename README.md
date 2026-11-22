@@ -1,61 +1,52 @@
-# Reproducing the LIGO O2 comparison
+# Source data for the O2 candidate comparison
 
-This package reproduces the six source tables and Figure 1 accompanying *What Scientific Success Can Justify*. It associates published candidate times with released search outputs and preserves each search's reported statistics. It does not analyze detector strain, rerun a search, or estimate detection efficiency.
+This is a secondary comparison of published candidate assessments and released trigger records. The units of analysis are candidate times and entries in public search outputs.
 
-## Run
+## Sources and scope
 
-With Python and the dependencies installed, run these commands from the directory containing this README:
+- Abbott et al. (2019), GWTC-1, O2 entries in Tables I–II and published probabilities in Table IV: [original catalog](https://doi.org/10.1103/PhysRevX.9.031040).
+- Venumadhav et al. (2020), Tables I–III: [external analysis](https://doi.org/10.1103/PhysRevD.101.083030).
+- LIGO Scientific Collaboration and Virgo Collaboration (2020), trigger files and documentation: [public release](https://dcc.ligo.org/LIGO-P1900392/public).
 
-```text
-python -m pip install -r requirements.txt
-python reproduce.py --output results
-```
+The inventory combines 19 official O2 catalog rows with the 20 candidates in the external tables. Six events appear in both sources, giving 33 distinct candidates. Figure 1 displays all 20 external rows. The other 13 are 11 marginal catalog triggers absent from the external tables, GW170608 (the relevant Hanford interval fell outside the external bulk-data search) and GW170817 (a binary neutron star event). Their coverage and reporting status are recorded in the inventory.
 
-The supplied input files are sufficient; no network download is required for the analysis. The scripts use paths relative to their own location or explicit command-line arguments. Existing nonempty output directories are rejected. Choose a new output directory for a repeat run.
+## Files
 
-The checked environment was Python 3.12.14, NumPy 2.5.3, h5py 3.16.0 and Matplotlib 3.11.2. The requirements file records those library versions. The figure uses Arial, with DejaVu Sans as a fallback; font availability can affect image rendering across systems.
+| File | Contents |
+|---|---|
+| candidate_inventory.csv | All 33 candidates, publication values, operational associations, raw file names and zero-based row indices |
+| figure1_source.csv | The complete 20-row external series used in Figure 1 |
+| association_window_check.csv | Counts of public output entries within each of five windows around each external reference time, for each pipeline |
+| published_value_crosscheck.csv | All 26 available official FAR values or upper bounds, corresponding file values and exact rounding allowances |
+| previously_catalogued_probability_comparison.csv | Published probabilities for the six cataloged events shared by the searches, including bounds and missing-value states |
+| raw_file_inventory.csv | Names, trigger counts, sizes and SHA-256 checksums for the four input files |
+| analysis_summary.json | Inventory counts, group counts, window stability, software versions and analysis limits |
 
-## Inputs and sources
+Fields prefixed `pycbc_` or `gstlal_` identify the source pipeline. `published_far` and `published_pastro` are transcribed publication values; `false_alarm_rate` is a value from the released output. FAR units are years⁻¹. `external_pastro` retains reported values, lower bounds and the explicit unestimated status. External detector SNRs are square roots of the squared SNR values printed in the external tables. Template masses in released records describe search templates, not posterior estimates of source parameters. Empty numeric fields are not zeros.
 
-The four HDF5 files in `inputs/` are unchanged copies of the O2 and special GW170608 search outputs from the [GWTC-1 search-output release](https://dcc.ligo.org/LIGO-P1900392/public), credited to the LIGO Scientific Collaboration and Virgo Collaboration (2020). `input_manifest.json` gives their sizes and SHA-256 checksums. Checksums are verified before analysis. The O1 files from that release are not used here.
+## Published probabilities for the shared events
 
-Published numerical entries are transcribed in `analyse_o2.py`. Their sources have distinct roles:
+GWTC-1 Table IV gives the PyCBC and GstLAL probabilities. Table I of Venumadhav et al. (2020) gives the external probabilities. Each search uses its own models of signal and noise. The values and bounds below retain the published precision.
 
-| Source | Input and use |
-| --- | --- |
-| [Abbott et al. (2019), GWTC-1](https://doi.org/10.1103/PhysRevX.9.031040), Table I | Eight O2 events, dates, times and PyCBC/GstLAL FARs; 15 nonmissing FAR entries are checked against the released files. |
-| GWTC-1, Table II | Eleven O2 marginal triggers, dates, times and the printed FAR of the reporting search; these supply the other 11 FAR checks. |
-| GWTC-1, Table IV, Astrophysical columns | Published PyCBC and GstLAL probabilities for the six cataloged events also assessed by the external search. |
-| [Venumadhav et al. (2020)](https://doi.org/10.1103/PhysRevD.101.083030), Tables I–III | All 20 external reference times, probabilities and bounds; Table I supplies the six shared-event entries, Table II six additional candidates, and Table III eight subthreshold candidates. |
-| Four released HDF5 files | Search-specific FARs, detector times and other output fields used in the declared time-window associations. |
+| Event | PyCBC | GstLAL | External search |
+|---|---:|---:|---:|
+| GW170104 | 1 | 1 | >0.99 |
+| GW170729 | 0.52 | 0.98 | >0.99 |
+| GW170809 | 1 | 1 | >0.99 |
+| GW170814 | 1 | 1 | >0.99 |
+| GW170818 | Not reported | 1 | Not estimated |
+| GW170823 | 1 | 1 | >0.99 |
 
-The 26 FAR comparisons comprise 15 printed point values and 11 upper bounds. Each row of `published_value_crosscheck.csv` includes `source_table`, identifying GWTC-1 Table I or Table II. In Table I, the `pipeline` field selects the PyCBC or GstLAL FAR column. Table II has one FAR column and a separate Search column naming the pipeline. For a point value, agreement means a difference no greater than half a unit in its last printed digit. For an upper bound, the released value must not exceed the printed endpoint plus that rounding allowance. Upper bounds are checked one-sidedly. Rerunning the code checks the calculations against the declared transcriptions; it does not independently read or verify the source PDFs.
+For GW170818, the catalog reports no PyCBC probability. The external team could not reliably estimate a probability in its original search. The [machine-readable comparison](previously_catalogued_probability_comparison.csv) preserves both reporting states.
 
-## Outputs and checks
+## Association and verification
 
-`results/source_data/` contains the six CSV tables and an analysis summary. `results/figures/` contains PNG, PDF and SVG versions of Figure 1 and its plotting metadata. `results/reproduction_checks.json` reports the row counts and checks every field and the row order against the reference tables supplied in [source_data/](source_data/README.md). The version of [Figure 1](figures/figure1_o2_candidate_assessments.png) used in the manuscript is included for comparison.
+External reference times are Hanford linear-free template times. A released entry is associated by a Hanford end time within 0.05 seconds; Livingston is used if Hanford is absent. Catalog-only UTC times, rounded to 0.1 seconds, use a 0.15-second window after conversion to GPS time. Every observed association is unique in its declared window. The largest absolute offset is 0.01938 seconds for the external series and 0.04678 seconds for the catalog-only rows. The five external-series checks use 0.02, 0.05, 0.1, 0.5 and 1 second, and return unchanged presence/absence counts. Across all 20 external rows, eight have a PyCBC entry and twelve have a GstLAL entry in the declared window. These are associations between published records. Whether an event is astrophysical requires separate evidence.
 
-| Table | Rows |
-| --- | ---: |
-| `candidate_inventory.csv` | 33 |
-| `figure1_source.csv` | 20 |
-| `previously_catalogued_probability_comparison.csv` | 6 |
-| `published_value_crosscheck.csv` | 26 |
-| `association_window_check.csv` | 200 |
-| `raw_file_inventory.csv` | 4 |
+Publication checks use half a unit in the last printed digit as the rounding allowance. A point value must agree within that allowance. For an upper bound, the file value must not exceed the printed endpoint plus the allowance. All 26 checks pass. Bounds remain bounds, rather than being replaced with point estimates.
 
-The analysis checks unique associations in the declared windows, all 26 FAR comparisons, and the stability of entry-presence counts for the external candidates across five windows. The tables distinguish an entry absent from a search output, a probability not reported in the catalog and a probability the external search could not reliably estimate. The original source products remain read-only.
+Raw inputs are supplied in `../inputs/`. The [input manifest](../input_manifest.json) gives their sizes and SHA-256 checksums. Run the [reproduction instructions](../README.md) to verify the inputs and regenerate the tables and figure. The special GW170608 outputs are retained for the complete official inventory; that event has no external-series assessment.
 
-To use an alternative location for the same checked inputs or reference tables:
+## Reading the figure
 
-```text
-python reproduce.py --raw-dir path/to/inputs --reference-dir path/to/reference_tables --output another_results
-```
-
-An unavailable reference directory is reported as such; it is not counted as a passed reference comparison. Input checksums and the internal analysis checks still run. The [source-data guide](source_data/README.md) explains the time windows and the statistics and gives the [published probabilities for the six shared events](source_data/previously_catalogued_probability_comparison.csv).
-
-## Data provenance
-
-The numerical analysis uses public GWTC-1 trigger products prepared by the LIGO Scientific Collaboration and Virgo Collaboration and distributed through the [LIGO Document Control Center, release P1900392](https://dcc.ligo.org/LIGO-P1900392/public). Cite the 2020 release documentation and [the GWTC-1 catalog](https://doi.org/10.1103/PhysRevX.9.031040) when using these inputs.
-
-The manuscript also discusses the public O1/O2 strain release documented by [Abbott et al. (2021)](https://doi.org/10.1016/j.softx.2021.100658). GWOSC provides [acknowledgement guidance for use of its resources](https://gwosc.org/acknowledgement/). The inputs processed by this package are the DCC search outputs identified above; the package does not process strain data or reproduce the upstream searches.
+Panel a plots released FAR values. Values below 0.00001 per year use left-facing markers; unmodified values remain in the CSV. P and G indicate no output entry within the association window. Panel b plots external published probabilities; right-facing markers retain the >0.99 bounds. S1–S8 follow Table III order. The two panels use method-dependent quantities with different meanings. The comparisons are descriptive and do not provide a common measure of search performance.
